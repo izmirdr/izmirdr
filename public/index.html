@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SierraChart Pro - Professional Trading Platform</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Top Menu Bar -->
+  <div id="menu-bar">
+    <div class="menu-left">
+      <span class="logo">SC</span>
+      <div class="menu-item" data-menu="file">File</div>
+      <div class="menu-item" data-menu="edit">Edit</div>
+      <div class="menu-item" data-menu="view">View</div>
+      <div class="menu-item" data-menu="chart">Chart</div>
+      <div class="menu-item" data-menu="analysis">Analysis</div>
+      <div class="menu-item" data-menu="trade">Trade</div>
+      <div class="menu-item" data-menu="window">Window</div>
+      <div class="menu-item" data-menu="help">Help</div>
+    </div>
+    <div class="menu-right">
+      <span id="clock" class="clock"></span>
+      <span id="connection-status" class="status-connected">CONNECTED</span>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div id="toolbar">
+    <div class="toolbar-section">
+      <select id="symbol-select" class="toolbar-select">
+        <option value="ES">ES - E-mini S&P 500</option>
+        <option value="NQ">NQ - E-mini NASDAQ 100</option>
+        <option value="CL">CL - Crude Oil</option>
+        <option value="GC">GC - Gold</option>
+        <option value="EURUSD">EURUSD - EUR/USD</option>
+        <option value="GBPUSD">GBPUSD - GBP/USD</option>
+        <option value="BTC">BTC - Bitcoin</option>
+        <option value="YM">YM - E-mini Dow</option>
+        <option value="RTY">RTY - Russell 2000</option>
+        <option value="6E">6E - Euro FX</option>
+      </select>
+    </div>
+    <div class="toolbar-section timeframes">
+      <button class="tf-btn" data-tf="1m">1m</button>
+      <button class="tf-btn" data-tf="3m">3m</button>
+      <button class="tf-btn active" data-tf="5m">5m</button>
+      <button class="tf-btn" data-tf="15m">15m</button>
+      <button class="tf-btn" data-tf="30m">30m</button>
+      <button class="tf-btn" data-tf="1h">1H</button>
+      <button class="tf-btn" data-tf="4h">4H</button>
+      <button class="tf-btn" data-tf="1d">1D</button>
+      <button class="tf-btn" data-tf="1w">1W</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-section chart-types">
+      <button class="chart-type-btn active" data-type="candle" title="Candlestick">&#9632;</button>
+      <button class="chart-type-btn" data-type="bar" title="OHLC Bar">&#9474;</button>
+      <button class="chart-type-btn" data-type="line" title="Line">&#9135;</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-section drawing-tools">
+      <button class="tool-btn" data-tool="crosshair" title="Crosshair">+</button>
+      <button class="tool-btn" data-tool="trendline" title="Trendline">&#x2571;</button>
+      <button class="tool-btn" data-tool="hline" title="Horizontal Line">&#x2500;</button>
+      <button class="tool-btn" data-tool="fibonacci" title="Fibonacci Retracement">Fib</button>
+      <button class="tool-btn" data-tool="rectangle" title="Rectangle">&#x25A1;</button>
+      <button class="tool-btn" data-tool="text" title="Text Annotation">T</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-section indicators">
+      <button class="indicator-btn" id="add-indicator-btn" title="Add Indicator">Indicators</button>
+    </div>
+    <div class="toolbar-section" style="margin-left:auto">
+      <span id="price-display" class="price-display"></span>
+    </div>
+  </div>
+
+  <!-- Indicator Modal -->
+  <div id="indicator-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Technical Indicators</h3>
+        <button class="modal-close" id="close-indicator-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="indicator-list">
+          <div class="indicator-category">
+            <h4>Trend</h4>
+            <div class="indicator-option" data-indicator="sma">
+              <span>SMA - Simple Moving Average</span>
+              <input type="number" value="20" min="1" max="500" class="ind-param">
+              <button class="add-ind-btn">Add</button>
+            </div>
+            <div class="indicator-option" data-indicator="ema">
+              <span>EMA - Exponential Moving Average</span>
+              <input type="number" value="20" min="1" max="500" class="ind-param">
+              <button class="add-ind-btn">Add</button>
+            </div>
+            <div class="indicator-option" data-indicator="sma2">
+              <span>SMA - (Second)</span>
+              <input type="number" value="50" min="1" max="500" class="ind-param">
+              <button class="add-ind-btn">Add</button>
+            </div>
+            <div class="indicator-option" data-indicator="ema2">
+              <span>EMA - (Second)</span>
+              <input type="number" value="50" min="1" max="500" class="ind-param">
+              <button class="add-ind-btn">Add</button>
+            </div>
+            <div class="indicator-option" data-indicator="vwap">
+              <span>VWAP - Volume Weighted Average</span>
+              <button class="add-ind-btn">Add</button>
+            </div>
+          </div>
+          <div class="indicator-category">
+            <h4>Momentum</h4>
+            <div class="indicator-option" data-indicator="rsi">
+              <span>RSI - Relative Strength Index</span>
+              <input type="number" value="14" min="1" max="100" class="ind-param">
+              <button class="add-ind-btn">Add</button>
+            </div>
+            <div class="indicator-option" data-indicator="macd">
+              <span>MACD</span>
+              <button class="add-ind-btn">Add</button>
+            </div>
+            <div class="indicator-option" data-indicator="stochastic">
+              <span>Stochastic Oscillator</span>
+              <input type="number" value="14" min="1" max="100" class="ind-param">
+              <button class="add-ind-btn">Add</button>
+            </div>
+          </div>
+          <div class="indicator-category">
+            <h4>Volatility</h4>
+            <div class="indicator-option" data-indicator="bollinger">
+              <span>Bollinger Bands</span>
+              <input type="number" value="20" min="1" max="500" class="ind-param">
+              <button class="add-ind-btn">Add</button>
+            </div>
+            <div class="indicator-option" data-indicator="atr">
+              <span>ATR - Average True Range</span>
+              <input type="number" value="14" min="1" max="100" class="ind-param">
+              <button class="add-ind-btn">Add</button>
+            </div>
+          </div>
+          <div class="indicator-category">
+            <h4>Volume</h4>
+            <div class="indicator-option" data-indicator="volume">
+              <span>Volume</span>
+              <button class="add-ind-btn">Add</button>
+            </div>
+            <div class="indicator-option" data-indicator="volumeProfile">
+              <span>Volume Profile</span>
+              <button class="add-ind-btn">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <h4>Active Indicators</h4>
+        <div id="active-indicators"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div id="main-layout">
+    <!-- Left Sidebar - Watchlist -->
+    <div id="watchlist-panel" class="panel">
+      <div class="panel-header">
+        <span>Market Watch</span>
+      </div>
+      <div id="watchlist" class="panel-content">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Center - Chart Area -->
+    <div id="chart-area">
+      <div id="chart-header">
+        <span id="chart-symbol-info"></span>
+        <span id="chart-ohlcv"></span>
+      </div>
+      <div id="chart-container">
+        <canvas id="main-chart"></canvas>
+        <canvas id="overlay-chart"></canvas>
+      </div>
+      <div id="sub-chart-container" style="display:none">
+        <canvas id="sub-chart"></canvas>
+      </div>
+      <div id="volume-chart-container">
+        <canvas id="volume-chart"></canvas>
+      </div>
+      <div id="chart-scrollbar">
+        <div id="scrollbar-thumb"></div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div id="right-panel">
+      <!-- Order Book -->
+      <div id="orderbook-panel" class="panel">
+        <div class="panel-header">
+          <span>Order Book / DOM</span>
+        </div>
+        <div id="orderbook" class="panel-content">
+          <table id="orderbook-table">
+            <thead>
+              <tr><th>Bid Size</th><th>Price</th><th>Ask Size</th></tr>
+            </thead>
+            <tbody id="orderbook-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Trade Panel -->
+      <div id="trade-panel" class="panel">
+        <div class="panel-header">
+          <span>Trade</span>
+        </div>
+        <div class="panel-content trade-content">
+          <div class="trade-row">
+            <label>Qty</label>
+            <div class="qty-control">
+              <button class="qty-btn" id="qty-minus">-</button>
+              <input type="number" id="trade-qty" value="1" min="1" max="999">
+              <button class="qty-btn" id="qty-plus">+</button>
+            </div>
+          </div>
+          <div class="trade-row">
+            <label>Type</label>
+            <select id="order-type" class="trade-select">
+              <option value="market">Market</option>
+              <option value="limit">Limit</option>
+              <option value="stop">Stop</option>
+            </select>
+          </div>
+          <div class="trade-row" id="limit-price-row" style="display:none">
+            <label>Price</label>
+            <input type="number" id="limit-price" class="trade-input" step="0.01">
+          </div>
+          <div class="trade-buttons">
+            <button class="buy-btn" id="buy-btn">BUY</button>
+            <button class="sell-btn" id="sell-btn">SELL</button>
+          </div>
+          <button class="flatten-btn" id="flatten-btn">Flatten</button>
+        </div>
+      </div>
+
+      <!-- Positions -->
+      <div id="positions-panel" class="panel">
+        <div class="panel-header">
+          <span>Positions & Orders</span>
+        </div>
+        <div class="panel-content">
+          <div id="positions-list"></div>
+          <div id="orders-list"></div>
+          <div class="account-summary">
+            <div class="summary-row">
+              <span>Unrealized P&L:</span>
+              <span id="unrealized-pnl">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Realized P&L:</span>
+              <span id="realized-pnl">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Total P&L:</span>
+              <span id="total-pnl">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Bar -->
+  <div id="status-bar">
+    <span id="status-symbol"></span>
+    <span id="status-timeframe"></span>
+    <span id="status-bars"></span>
+    <span id="status-cursor"></span>
+    <span class="status-right">
+      <span id="status-spread"></span>
+      <span id="status-volume"></span>
+    </span>
+  </div>
+
+  <script src="/js/indicators.js"></script>
+  <script src="/js/chart.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
